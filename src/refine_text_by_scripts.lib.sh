@@ -21,7 +21,9 @@ function refine_text_by_scripts () {
         *.sh ) HOW=( bash "$ARG" );;
       esac
     fi
-    LANG=C grab_text --refine --maybe "${HOW[@]}"
+    DEBUGLEVEL=0 LANG=C grab_text --refine --maybe "${HOW[@]}"
+    [ "${DEBUGLEVEL:-0}" -ge 10 ] ||
+      while [[ "$ARG" == */*/*/* ]]; do ARG="…/${ARG#*/*/}"; done
     dbgp 8 D: $FUNCNAME: "after ‹$ARG›: ‹${TTS[text]}›"
   done
   return 0
@@ -45,12 +47,14 @@ function refine_text_by_scripts__langdirs () {
   fi
   for ARG in "${LIST[@]}"; do
     [ -n "$ARG" ] || continue
-    LIST=(
+    dbgp 2 D: $FUNCNAME: "Search for refinement instructions in '$ARG'"
+    ADD=(
+      find
       -L    # follow symlinks
 
       # NB: Order of directories here doesn't matter: Our combination of
       #     -printf and sort ensures ordering based primarily on filenames.
-      "${ARG%/}/${TTS[lang]}/"
+      "${ARG%/}/${TTS[lang]:-unknown}/"
       "${ARG%/}/common/"
 
       -maxdepth 1
@@ -62,7 +66,10 @@ function refine_text_by_scripts__langdirs () {
       ')'
       -printf '%f\t%p\n'
     )
-    readarray -t ADD < <(find "${LIST[@]}" | LANG=C sort -V | cut -sf 2-)
+    dbgp 16 D: $FUNCNAME: "Find command:$(printf -- ' ‹%s›' "${ADD[@]}")"
+    readarray -t ADD < <("${ADD[@]}" | LANG=C sort -V | cut -sf 2-)
+    dbgp 2 D: $FUNCNAME: "Found ${#ADD[@]}:$(printf -- '%s\n' "${ADD[@]}" |
+      sed -re 's~^.+((/[^/]+){2})$~…\1~; s~^~ ~' | tr -d '\n')"
     SCRIPTS+=( "${ADD[@]}" )
   done
   "${FUNCNAME%__*}" "${SCRIPTS[@]}"
