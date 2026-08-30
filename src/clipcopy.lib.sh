@@ -13,7 +13,7 @@ function clipcopy_guess_from () {
   local AWIN_WID="$(xdotool getactivewindow)"
   local AWIN_PID="$(xdotool getwindowpid "$AWIN_WID")"
   local AWIN_CLS="$(wmctrl -xl | grep -oPe '^(\S+\s+){3}' \
-    | sed -nre 's~\s+$~~;s~^0x0*'"$(printf %x "$AWIN_WID")"' +\S+ ~~p')"
+    | sed -nre 's~\s+$~~;s~^0x0*'"$(printf -- %x "$AWIN_WID")"' +\S+ ~~p')"
   local AWIN_NAME="${AWIN_CLS%%.*}"
   AWIN_CLS="${AWIN_CLS#*.}"
   local AWIN_PROG=

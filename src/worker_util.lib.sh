@@ -43,7 +43,7 @@ function worker_util__render_filename_template () {
   case "$FN" in
     '~/'* ) FN="$HOME${FN:1}";;
   esac
-  [[ "$OPT" == *,noprintf,* ]] || printf -v FN "$FN"
+  [[ "$OPT" == *,noprintf,* ]] || printf -v FN -- "$FN"
   [ -n "$FN" ] || return 3$(
     echo "E: failed to determine filename from pattern" >&2)
   echo "$FN"
@@ -62,7 +62,7 @@ function worker_util__maybe_redir_all_output_to_logfile () {
 
 function worker_util__logfile_reopen_once () {
   local LOG_FN=
-  printf -v LOG_FN "$LOG_FN_PAT"
+  printf -v LOG_FN -- "$LOG_FN_PAT"
   [ -n "$LOG_FN" ] || return 3$(echo 'E: empty logfile filename' >&2)
   if [ "${DEBUGLEVEL:-0}" -ge 2 ]; then
     echo "D: $FUNCNAME: skip redirecting output to logfile '$LOG_FN'$(
@@ -107,7 +107,7 @@ function worker_util__logfile_reopen_copyloop () {
           REOPEN_RMN_LN="$REOPEN_MAX_LN"
           worker_util__logfile_reopen_once
         fi
-        printf '%(%y%m%d-%H%M%S)T ' -1
+        printf -- '%(%y%m%d-%H%M%S)T ' -1
         AT_START_OF_LINE=
       fi
       echo -n "$RD_BUF"

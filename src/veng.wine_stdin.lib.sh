@@ -23,7 +23,7 @@ function veng_wine_stdin__prepare () {
     echo "E$LOG_PFX wine prefix seems to not be a directory: $WPFX" >&2)
   local WARCH="${TTS[$ENGINE:warch]:-win32}"
 
-  printf 'I%s %(%T)T gonna update the wine prefix.\n' "$LOG_PFX" -1
+  printf -- 'I%s %(%T)T gonna update the wine prefix.\n' "$LOG_PFX" -1
   veng_wine_stdin__exec --wineboot-update &
   # update the wpfx sync to avoid conflicts and repeated effort by multiple
   # vengs using the same wpfx trying to update it in parallel.
@@ -45,7 +45,7 @@ function veng_wine_stdin__prepare () {
   TX="${TTS[$VOICE:pipe_init_post]}"
   [ -n "$TX" ] && PIPE_INIT+=( "$TX" )
   if [ -n "${PIPE_INIT[*]}" ]; then
-    printf '%s\n' "${PIPE_INIT[@]}" >&"${TTS[$VOICE:wine_fd]}"
+    printf -- '%s\n' "${PIPE_INIT[@]}" >&"${TTS[$VOICE:wine_fd]}"
     sleep "${TTS[$VOICE:pipe_init_delay]:-1s}" # win race condition
   fi
 }
@@ -106,9 +106,9 @@ function veng_wine_stdin__raw () {
   let MSG_CNT="$MSG_CNT+1"
   TTS["$VOICE":wine_cnt]="$MSG_CNT"
   local PIPE_FD="${TTS[$VOICE:wine_fd]}"
-  ( [ -z "${VWS_HEAD[*]}" ] || printf '%s\n' "${VWS_HEAD[@]}"
+  ( [ -z "${VWS_HEAD[*]}" ] || printf -- '%s\n' "${VWS_HEAD[@]}"
     echo "$INPUT"
-    [ -z "${VWS_TAIL[*]}" ] || printf '%s\n' "${VWS_TAIL[@]}"
+    [ -z "${VWS_TAIL[*]}" ] || printf -- '%s\n' "${VWS_TAIL[@]}"
     true
   ) >&"$PIPE_FD" || return $?$(
     echo "E: $FUNCNAME: failed to write to FD $PIPE_FD" >&2)

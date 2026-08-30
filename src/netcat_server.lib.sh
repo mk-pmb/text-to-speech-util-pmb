@@ -161,7 +161,7 @@ function netcat_server__stash_msg_head () {
 
 
 function netcat_server__one_turn () {
-  printf '%(%T)T %s' -1 'D: grace delay: '
+  printf -- '%(%T)T %s' -1 'D: grace delay: '
   sleep "${TTS[ncsrv-turn-delay]:-1s}" || return $?
 
   vengmgr 'lang:*' prepare || return $?

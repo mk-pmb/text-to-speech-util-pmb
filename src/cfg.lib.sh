@@ -5,7 +5,7 @@
 function cfg () {
   local KEYS=( "$@" )
   [ -n "$*" ] || readarray -t KEYS < <(
-    printf '%s\n' "${!TTS[@]}" | LANG=C sort)
+    printf -- '%s\n' "${!TTS[@]}" | LANG=C sort)
   local KEY=
   local VAL=
   for KEY in "${KEYS[@]}"; do
@@ -20,7 +20,7 @@ function cfg () {
         case "$KEY" in
           text ) VAL="…(${#VAL})";;
         esac
-        printf '[%s]=%s\n' "$KEY" "$VAL"
+        printf -- '[%s]=%s\n' "$KEY" "$VAL"
         ;;
     esac
   done

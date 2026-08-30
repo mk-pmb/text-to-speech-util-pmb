@@ -44,7 +44,7 @@ function dummytext () {
     prompt
     )
   [ "$2" == +all ] || TX="$(<<<"$TX" LANG=C grep -Fe "$(
-    printf '%s\t\n' "${EXCERPT[@]}")" | cut -sf 2-)"
+    printf -- '%s\t\n' "${EXCERPT[@]}")" | cut -sf 2-)"
 
   <<<"$TX" LANG=C sed -re 's~$~.~'
   return 0
