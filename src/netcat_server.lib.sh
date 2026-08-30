@@ -37,7 +37,7 @@ function netcat_server__stop () {
   kill -0 "$NCSRV_PID" &>/dev/null \
     || echo "W: no such process: pid $NCSRV_PID" >&2
   echo "D: send quit command:"
-  netcat_send__raw <<<"$QUIT_CMD"
+  echo "$QUIT_CMD" | netcat_send__raw
 
   echo 'D: wait for server shutdown:'
   local WAIT= SURV=
@@ -151,7 +151,7 @@ function netcat_server__check_msg_head () {
 
 
 function netcat_server__stash_msg_head () {
-  local HEAD="$(<<<"${TTS[text]}" "${FUNCNAME%__*}"__check_msg_head)"
+  local HEAD="$(echo "${TTS[text]}" | "${FUNCNAME%__*}"__check_msg_head)"
   [ -n "$HEAD" ] && TTS[text]="${TTS[text]#*$'\n'}"
   "$@"
   local RV=$?
@@ -233,7 +233,7 @@ function netcat_server__one_turn () {
       return 0;;
   esac
 
-  local HEAD="$(<<<"$MSG" "${FUNCNAME%__*}"__check_msg_head)"
+  local HEAD="$(echo "$MSG" | "${FUNCNAME%__*}"__check_msg_head)"
   local LNG= URL= QRY= RGX=
   if [ -n "$HEAD" ]; then
     MSG="${MSG#*$'\n'}"
@@ -263,14 +263,14 @@ function netcat_server__one_turn () {
   fi
 
   echo "D: gonna stop reading."
-  <<<"$MSG" vengmgr lang:'*' speak_stop || return $?$(
+  echo "$MSG" | vengmgr lang:'*' speak_stop || return $?$(
     echo "E: failed to shut up, rv=$?" >&2)
 
   case "$MSG" in
     *[A-Za-z0-9]* )
-      [ -n "$LNG" ] || LNG="$(<<<"$MSG" guess_text_lang)"
+      [ -n "$LNG" ] || LNG="$(echo "$MSG" | guess_text_lang)"
       echo "D: gonna read as lang:$LNG."
-      <<<"$MSG" vengmgr lang:"$LNG" speak_stdin || return $?$(
+      echo "$MSG" | vengmgr lang:"$LNG" speak_stdin || return $?$(
         echo "E: failed to speak, rv=$?" >&2)
       ;;
     * ) echo "D: message with no letters or digits. ignored.";;

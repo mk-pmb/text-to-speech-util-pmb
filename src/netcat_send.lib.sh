@@ -22,12 +22,12 @@ function netcat_send__raw () {
 
 function netcat_send__with_lang () {
   local INPUT="${TTS[text]}"
-  local HEAD="$(<<<"$INPUT" netcat_server__check_msg_head)"
+  local HEAD="$(echo "$INPUT" | netcat_server__check_msg_head)"
   if [ -z "$HEAD" ]; then
     local LNG="${TTS[lang]:-unknown}"
     INPUT="SPEAK /$LNG NOT/HTTP"$'\r\n\r\n'"$INPUT"
   fi
-  <<<"$INPUT" "${FUNCNAME%__*}"__raw "$@"
+  echo "$INPUT" | "${FUNCNAME%__*}"__raw "$@"
   return $?
 }
 

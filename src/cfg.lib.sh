@@ -29,7 +29,7 @@ function cfg () {
 
 function cfg_each_lang () {
   local TTS_LANGS=()
-  readarray -t TTS_LANGS < <(<<<"${TTS[langs]}" grep -oPe '\w+')
+  readarray -t TTS_LANGS < <(echo "${TTS[langs]}" | grep -oPe '\w+')
   [ -n "${TTS_LANGS[0]}" ] || return 4$(echo "E: no languages configured" >&2)
   if [ -z "$*" ]; then
     echo "${TTS_LANGS[*]}"

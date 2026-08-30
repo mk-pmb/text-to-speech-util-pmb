@@ -38,7 +38,7 @@ function refine_text_by_scripts__langdirs () {
     case "$ARG" in
       '~'/* ) LIST=( "$HOME${ARG:1}" );;
       /* | .* ) LIST=( "$ARG" );;
-      * ) readarray -t LIST <<<"${ARG//${ARG:0:1}/$'\n'}";;
+      * ) readarray -t LIST < <(echo "${ARG//${ARG:0:1}/$'\n'}");;
     esac
   fi
   for ARG in "${LIST[@]}"; do

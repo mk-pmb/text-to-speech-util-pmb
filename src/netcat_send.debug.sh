@@ -7,7 +7,7 @@ function ncsend () {
   local DEST_PORT="$1"; shift
   local LNG="$1"; shift
   local MSG="SPEAK /$LNG NOT/HTTP"$'\n\n'"$*"
-  <<<"$MSG" netcat -q 2 -vvvv "$DEST_HOST" "$DEST_PORT"
+  echo "$MSG" | netcat -q 2 -vvvv "$DEST_HOST" "$DEST_PORT"
 }
 
 ncsend "$@"; exit $?

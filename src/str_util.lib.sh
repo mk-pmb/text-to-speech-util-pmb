@@ -21,7 +21,7 @@ function str_util__call_with_split_args () {
     SEP="${ARGS[0]:0:1}"
     ARGS[0]="${ARGS[0]:1}"
   fi
-  readarray -t ARGS <<<"${ARGS[0]//$SEP/$'\n'}"
+  readarray -t ARGS < <(echo "${ARGS[0]//$SEP/$'\n'}")
   "$@" "${ARGS[@]}" || return $?
 }
 

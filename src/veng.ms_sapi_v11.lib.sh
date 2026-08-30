@@ -25,7 +25,7 @@ function veng_ms_sapi_v11__speak_stdin () {
 }
 
 function veng_ms_sapi_v11__speak_stop () {
-  <<<'speak stop' veng_wine_stdin__raw "$@"; return $?
+  echo speak stop | veng_wine_stdin__raw "$@"; return $?
 }
 
 function veng_ms_sapi_v11__release () {

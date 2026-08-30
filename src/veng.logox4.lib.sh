@@ -40,7 +40,7 @@ function veng_logox4__speak_stdin () {
 }
 
 function veng_logox4__speak_stop () {
-  <<<'.stop' veng_wine_stdin__raw "$@"; return $?
+  echo .stop | veng_wine_stdin__raw "$@"; return $?
 }
 
 function veng_logox4__release () {

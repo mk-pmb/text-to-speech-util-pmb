@@ -43,10 +43,10 @@ function dummytext () {
     pager
     prompt
     )
-  [ "$2" == +all ] || TX="$(<<<"$TX" LANG=C grep -Fe "$(
+  [ "$2" == +all ] || TX="$(echo "$TX" | LANG=C grep -Fe "$(
     printf -- '%s\t\n' "${EXCERPT[@]}")" | cut -sf 2-)"
 
-  <<<"$TX" LANG=C sed -re 's~$~.~'
+  echo "$TX" | LANG=C sed -re 's~$~.~'
   return 0
 }
 

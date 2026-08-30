@@ -62,7 +62,7 @@ function clipcopy_from_clipboard () {
     sleep 0.2s
     CLIP_TEXT="$(xsel --clipboard --output)"
   done
-  xsel --clipboard --input < <(<<<"$CLIP_BACKUP" base64 --decode
+  xsel --clipboard --input < <(echo "$CLIP_BACKUP" | base64 --decode
     ) >/dev/null # work-around, see above
 
   [ -n "$CLIP_TEXT" ] || return 2

@@ -60,7 +60,7 @@ function grab_text () {
     #   tts-util-pmb grab_text dummytext : pipe_text nl \
     #     : grab_text --refine sort : pipe_text nl
     shift
-    exec <<<"${TTS[text]}"
+    exec < <(echo "${TTS[text]}")
   fi
   local ERRLV=E
   case "$1" in
@@ -90,7 +90,7 @@ function grab_text () {
 
 function pipe_text () {
   [ "$#" -ge 1 ] || echo W: $FUNCNAME: 'No command given!'
-  <<<"${TTS[text]}" "$@"; return $?
+  echo "${TTS[text]}" | "$@"; return $?
 }
 
 

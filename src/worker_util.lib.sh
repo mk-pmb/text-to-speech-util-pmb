@@ -148,12 +148,12 @@ function worker_util__ensure_pgroup_leader () {
     s~^ ?'"$$ $PPID $$"' .*$~self~
     s~^ ?[0-9]+ '"$$ $$"' ps$~ps~
     '
-  VERIFY="$(<<<"$PGPS" sed -re "$VERIFY")"
+  VERIFY="$(echo "$PGPS" | sed -re "$VERIFY")"
   case "$VERIFY" in
     $'self\nps' | $'ps\nself' ) ;;
     * )
       echo "W: Process group for pid $$ consists of:" >&2
-      <<<"$PGPS" sed -re 's~^~W:  ~' >&2
+      echo "$PGPS" | sed -re 's~^~W:  ~' >&2
       echo "E: Found unexpected process(es) in our (pid $$) process group!" >&2
       return 4;;
   esac
