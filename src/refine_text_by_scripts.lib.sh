@@ -29,7 +29,9 @@ function refine_text_by_scripts () {
 
 
 function refine_text_by_scripts__langdirs () {
-  [ -n "${TTS[lang]}" ] || pipe_text guess_text_lang =
+  [ -n "${TTS[lang]}" ] || TTS[lang]="$(pipe_text guess_text_lang)"
+  [ -n "${TTS[lang]}" ] || return 4$(
+    echo E: $FUNCNAME: 'Unable to detect input language!' >&2)
   local LIST=( "$@" ) ADD=() SCRIPTS=()
   local ARG=
   if [ "$*" == --guess ]; then

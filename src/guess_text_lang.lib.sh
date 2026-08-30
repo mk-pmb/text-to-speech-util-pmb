@@ -2,17 +2,11 @@
 # -*- coding: utf-8, tab-width: 2 -*-
 
 function guess_text_lang () {
-  local OPT="$1"
   local LANGS="${TTS[langs]}"
   local TL="$("$FUNCNAME"__core)"
   [ -n "$TL" ] || return 3$(
     echo "E: $FUNCNAME: failed to detect language" >&2)
-  case "$OPT" in
-    =* )
-      OPT="${OPT#=}"
-      TTS["${OPT:-lang}"]="$TL"
-      return 0;;
-  esac
+  dbgp 4 D: $FUNCNAME: "TL='$TL'"
   echo "$TL"
 }
 
