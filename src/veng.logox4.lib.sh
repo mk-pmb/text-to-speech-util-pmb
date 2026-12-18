@@ -14,8 +14,23 @@ function veng_logox4__prepare () {
   else
     echo "W: no logox license key?" >&2
   fi
-  local LOGOX_LICKEY="$LIC"
-  local VWS_PREWINE_EVAL='export LOGOX_LICKEY'
+
+  local OPT='LOGOX_LICKEY'
+  local "$OPT=$LIC" VWS_PREWINE_EVAL="export $OPT"
+  if [ -n "$WSLENV" ]; then
+    # We're running in an environment that at least looks like WSL.
+    WSLENV+=":$OPT"
+    # ^-- To verify that colon is the correct separator, run
+    #     WSLENV='FOO:BAR' FOO=x BAR=y cmd.exe /c 'echo %FOO% %BAR% @ %WINDIR%'
+    VWS_PREWINE_EVAL+=" WSLENV"
+  elif [ -z "${TTS[exe_runner]}" ]; then
+    # We may be running in WSL with native .exe interop.
+    VWS_PREWINE_EVAL+=" WSLENV='$OPT'"
+    # ^-- Do not "simplify" this to some ${WSLENV:+:}" magic just to merge
+    #     with the previous branch: I tried, and the nested quote styles
+    #     turned out too ugly to maintain or even review.
+  fi
+
   local VWS_INIT=()
   local LGX_VOICE_OPTS=(
     font_alias
@@ -25,7 +40,6 @@ function veng_logox4__prepare () {
     inton_pr
     rough_hz
     )
-  local OPT=
   for OPT in "${LGX_VOICE_OPTS[@]}"; do
     VWS_INIT+=( ".$OPT" "${TTS[$VOICE:$OPT]}" )
   done

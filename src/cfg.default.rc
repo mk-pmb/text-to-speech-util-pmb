@@ -3,8 +3,23 @@
 TTS[langs]=en,de
 TTS[netcat-port]=4224   # xtell
 
+
+# The exe runner command will be subject to word expansion, maybe even direct
+# eval in future versions, so keep it as simple as possible.
+# For WSL 2 interop in a Windows host that has the exe adapters installed,
+# you can set exe_runner to empty and give /mnt/c/… style paths for the exes.
+TTS[exe_runner]='wine'
+
+# Set wine_update_timestamp_file empty if you use WSL or if you manage
+# wineboot updates manually.
+TTS[wine_update_timestamp_file]='.update-timestamp'
+
+
 ### Configure a voice engine:
 # TTS[logox4:wpfx]="$HOME/.wine/speechsdk_v11"
+# On WSL, set wpfx to just any existing directory that you can read
+# but (ideally, for paranoia) not write, e.g. /run/WSL
+#
 # TTS[logox4:exe]='C:\logox4_cli_simple.exe'
 #
 ### Define a voice:

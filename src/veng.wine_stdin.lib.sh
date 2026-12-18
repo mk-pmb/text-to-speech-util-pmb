@@ -29,7 +29,7 @@ function veng_wine_stdin__prepare () {
   # vengs using the same wpfx trying to update it in parallel.
   wait $! || return $?
 
-  local WINE_CMD=( wine "${TTS[$ENGINE:exe]}" )
+  local WINE_CMD=( ${TTS[exe_runner]} "${TTS[$ENGINE:exe]}" )
   local WINE_STDIN_FD=
   exec {WINE_STDIN_FD}> >(veng_wine_stdin__exec "${WINE_CMD[@]}" "$@")
   WINE_PID=$!
