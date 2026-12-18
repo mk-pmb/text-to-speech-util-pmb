@@ -7,8 +7,8 @@ function veng_logox4__prepare () {
   local WPFX="${TTS[logox4:wpfx]}"
   local LIC="${TTS[logox4:lickey]}"
   veng_logox4__guess_lickey_path || return $?
-  [ "${LIC:0:1}" == / ] && LIC="$(grep -oPe '^\w\S+' -m 1 -- "$LIC" \
-      || echo "E: no license key found in $LIC" >&2)"
+  [ "${LIC:0:1}" == / ] && LIC="$(grep -oPe '^\w\S+' -m 1 -- "$LIC" ||
+    echo "E: no license key found in $LIC" >&2)"
   if [ -n "$LIC" ]; then
     echo "I: logox license key: ${LIC:0:5}…×${#LIC}"
   else
